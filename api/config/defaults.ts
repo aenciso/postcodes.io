@@ -46,14 +46,14 @@ export const defaults = {
   },
   bulkGeocode: {
     geolocations: {
-      MAX: parseEnv(BULKGEOCODE_GEOLOCATIONS_MAX, 100), // Maximum number of geolocations per request
+      MAX: parseEnv(BULKGEOCODE_GEOLOCATIONS_MAX, 100000), // Maximum number of geolocations per request
       ASYNC_LIMIT: parseEnv(BULKGEOCODE_GEOLOCATIONS_ASYNC_LIMIT, null), // Maximum number of parallel DB queries per request
       TIMEOUT: parseEnv(BULKGEOCODE_GEOLOCATIONS_TIMEOUT, 30000), // Maximum interval to run a single bulk request
     },
   },
   bulkLookups: {
     postcodes: {
-      MAX: parseEnv(BULKLOOKUPS_POSTCODES_MAX, 100), // Maximum number of postcodes per request
+      MAX: parseEnv(BULKLOOKUPS_POSTCODES_MAX, 100000), // Maximum number of postcodes per request
       ASYNC_LIMIT: parseEnv(BULKLOOKUPS_POSTCODES_ASYNC_LIMIT, null), // Maximum number of parallel DB queries per request
       TIMEOUT: parseEnv(BULKLOOKUPS_POSTCODES_TIMEOUT, 30000), // Maximum interval to run a single bulk request
     },

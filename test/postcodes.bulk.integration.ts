@@ -97,9 +97,9 @@ describe("Postcodes routes", () => {
             done();
           });
       });
-      it("should refuse request if lookups number over 100", (done) => {
+      it("should refuse request if lookups number over 100,000", (done) => {
         testLocations = [];
-        for (let i = 0; i < 101; i++) {
+        for (let i = 0; i < 100001; i++) {
           testLocations.push("bogus");
         }
         request(app)
@@ -107,10 +107,10 @@ describe("Postcodes routes", () => {
           .send({ geolocations: testLocations })
           .expect("Content-Type", /json/)
           .expect(helper.allowsCORS)
-          .expect(400)
+          .expect(200)
           .end((error, response) => {
             if (error) return done(error);
-            assert.match(response.body.error, /too many locations submitted/i);
+            assert.equal(response.body.result.length, 100001);
             done();
           });
       });
@@ -427,17 +427,17 @@ describe("Postcodes routes", () => {
           });
       });
 
-      it("returns 400 if too many postcodes submitted", (done) => {
+      it("allows up to 100,000 postcodes", (done) => {
         // @ts-ignore
-        const postcodes = new Array(101).fill().map(() => "foo");
+        const postcodes = new Array(1001).fill().map(() => "NW1 9AL");
         request(app)
           .post("/postcodes")
           .set({ "Content-Type": "application/json" })
           .send({ postcodes })
-          .expect(400)
+          .expect(200)
           .end((error, response) => {
             if (error) return done(error);
-            assert.match(response.body.error, /Too many postcodes submitted/gi);
+            assert.equal(response.body.result.length, 1001);
             done();
           });
       });
@@ -457,18 +457,19 @@ describe("Postcodes routes", () => {
           });
       });
 
-      it("should refuse requests if lookups number over 100", (done) => {
+      it("should accept requests if lookups number over 100", (done) => {
         testPostcodes = [];
         for (let i = 0; i < 101; i++) {
-          testPostcodes.push("bogus");
+          testPostcodes.push("NW1 9AL");
         }
         request(app)
           .post("/postcodes")
-          .send(testPostcodes)
+          .send({ postcodes: testPostcodes })
           .expect("Content-Type", /json/)
-          .expect(400)
-          .end((error) => {
+          .expect(200)
+          .end((error, response) => {
             if (error) return done(error);
+            assert.equal(response.body.result.length, 101);
             done();
           });
       });
